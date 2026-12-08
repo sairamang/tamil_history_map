@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b20" />
+    <meta
+      name="description"
+      content="Explore Tamil Nadu's medieval history through an interactive map and timeline."
+    />
+    <title>Tamilakam — A living history map</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Tamilakam home">
+          <span class="brand-mark" aria-hidden="true">த</span>
+          <span>TAMILAKAM <small>HISTORY, IN PLACE</small></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> AN INTERACTIVE ATLAS</div>
+        <button class="about-button" id="about-button" type="button">About this map <span>↗</span></button>
+      </header>
+
+      <main class="workspace">
+        <section class="map-panel" aria-label="Interactive map of Tamil Nadu">
+          <div class="map-heading">
+            <div class="eyebrow">PRESENT-DAY TAMIL NADU</div>
+            <h1>One state,<br /><em>38 districts.</em></h1>
+            <p>Explore today's map; place history over it.</p>
+          </div>
+          <div class="map-legend">
+            <button type="button" id="district-toggle" aria-pressed="true" aria-label="Hide district boundaries">
+              <span class="legend-dot"></span><b>38</b> DISTRICTS <small>TODAY</small>
+            </button>
+            <div class="history-legend">
+              <div class="history-legend-heading">HISTORICAL CONTROL · SCHEMATIC</div>
+              <div id="history-legend-items"></div>
+              <small id="history-period-note"></small>
+            </div>
+          </div>
+          <div id="map" role="application" aria-label="Interactive map of all 38 present-day Tamil Nadu districts and historical sites"></div>
+          <div id="district-tooltip" class="district-tooltip" role="status" aria-live="polite">
+            <span class="eyebrow">PRESENT-DAY DISTRICT</span>
+            <strong id="district-tooltip-name"></strong>
+          </div>
+          <div class="map-controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="reset-view" aria-label="Reset map view">⌂</button>
+          </div>
+          <div class="map-hint"><span>↔</span> DRAG TO EXPLORE <i></i> CLICK A DISTRICT <i></i> SCROLL TO ZOOM</div>
+          <div class="map-caption"><span class="caption-line"></span> COROMANDEL COAST</div>
+          <div class="map-attribution">District boundaries: <a href="https://github.com/datta07/INDIAN-SHAPEFILES" target="_blank" rel="noreferrer">INDIAN-SHAPEFILES · Survey of India/Census-derived · MIT</a></div>
+        </section>
+
+        <aside class="story-panel">
+          <div class="period-row">
+            <span class="eyebrow">THE ERA</span>
+            <span class="period-status"><span></span> EXPLORING</span>
+          </div>
+          <div class="year-block">
+            <span class="year-label">CURRENT YEAR</span>
+            <div class="year-display"><span id="current-year">1000</span><span class="year-suffix">CE</span></div>
+          </div>
+
+          <div class="timeline-wrap">
+            <input id="year-slider" aria-label="Choose a year from 1000 to 1500 CE" type="range" min="1000" max="1500" step="1" value="1000" />
+            <div class="timeline-ticks" aria-hidden="true">
+              <span>1000</span><span>1100</span><span>1200</span><span>1300</span><span>1400</span><span>1500</span>
+            </div>
+            <div class="timeline-actions">
+              <button type="button" id="play-button" class="play-button" aria-label="Play timeline"><span>▶</span></button>
+              <span>TRAVEL THROUGH TIME</span>
+              <span class="timeline-length">500 YEARS</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="story-content" aria-live="polite">
+            <div class="story-kicker"><span class="story-kicker-mark">✳</span><span id="story-date">c. 1000 CE</span></div>
+            <h2 id="story-title">The Chola<br /><em>watershed</em></h2>
+            <p id="story-description">A powerful Chola state is taking shape along the Kaveri. Its fertile delta, temple towns and ports connect the heartland to a wider Indian Ocean world.</p>
+            <div class="story-place"><span class="place-pin">⌖</span><span><b id="story-place-name">Thanjavur</b><small id="story-place-detail">Kaveri delta · Chola heartland</small></span><button type="button" id="focus-place" aria-label="Focus map on Thanjavur">↗</button></div>
+          </div>
+          <div class="story-footer"><span id="event-count">4</span> PLACES TO DISCOVER <span class="footer-divider">·</span> DATES ARE APPROXIMATE</div>
+        </aside>
+      </main>
+      <footer class="bottom-bar">
+        <span>1000—1500 CE</span><span>THE MEDIEVAL TAMIL WORLD</span>        <span>DRAG THE MAP · SELECT A DISTRICT OR PLACE</span>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <dialog id="about-dialog">
+        <form method="dialog">
+          <button class="dialog-close" aria-label="Close">×</button>
+          <div class="eyebrow">ABOUT THIS EXPERIENCE</div>
+          <h2>A map is only<br />the <em>beginning.</em></h2>
+          <p>Explore the changing political and cultural landscape of Tamilakam between 1000 and 1500 CE. Move the timeline to see selected places and moments come into focus, or drag the map to look around.</p>
+          <p class="dialog-note">The district boundaries shown are present-day Tamil Nadu districts. Historical control zones are schematic overlays using those districts as visual guides, not precise historical borders. Dates and place positions are approximate.</p>
+          <p class="dialog-note"><b>Historical references:</b> <a href="https://whc.unesco.org/en/list/250/" target="_blank" rel="noreferrer">UNESCO, Great Living Chola Temples</a>; K. A. Nilakanta Sastri, <i>The Cholas</i>; Noboru Karashima (ed.), <i>A Concise History of South India</i> (2014). Ma’bar’s emergence and the date of Madurai’s capture remain debated.</p>
+          <button class="dialog-done">Continue exploring</button>
+        </form>
+      </dialog>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
