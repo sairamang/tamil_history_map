@@ -219,7 +219,7 @@ let selectedDistrictName = null;
 let hoveredDistrictName = null;
 
 async function initializeDistrictMap() {
-  const districtResponse = await fetch('/data/tamil-nadu-districts.geojson');
+  const districtResponse = await fetch(`${import.meta.env.BASE_URL}data/tamil-nadu-districts.geojson`);
   if (!districtResponse.ok) {
     throw new Error(`Could not load Tamil Nadu district boundaries (${districtResponse.status}).`);
   }
