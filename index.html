@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#101b20" />
     <meta
       name="description"
-      content="Explore Tamil Nadu's medieval history through an interactive map and timeline."
+      content="Explore Tamil history from 10,000 BCE to the present through an interactive map and timeline."
     />
     <title>Tamilakam — A living history map</title>
   </head>
@@ -33,8 +33,10 @@
               <span class="legend-dot"></span><b>38</b> DISTRICTS <small>TODAY</small>
             </button>
             <div class="history-legend">
-              <div class="history-legend-heading">HISTORICAL CONTROL · SCHEMATIC</div>
+              <div class="history-legend-heading">HISTORICAL REGIONS · SCHEMATIC</div>
               <div id="history-legend-items"></div>
+              <div class="city-legend-heading" id="city-legend-heading">CITIES &amp; SITES IN FOCUS</div>
+              <div id="city-legend-items"></div>
               <small id="history-period-note"></small>
             </div>
           </div>
@@ -59,34 +61,37 @@
             <span class="period-status"><span></span> EXPLORING</span>
           </div>
           <div class="year-block">
-            <span class="year-label">CURRENT YEAR</span>
-            <div class="year-display"><span id="current-year">1000</span><span class="year-suffix">CE</span></div>
+            <span class="year-label">SELECTED YEAR</span>
+            <div class="year-display"><span id="current-year">10,000</span><span class="year-suffix" id="year-suffix">BCE</span></div>
           </div>
 
           <div class="timeline-wrap">
-            <input id="year-slider" aria-label="Choose a year from 1000 to 1500 CE" type="range" min="1000" max="1500" step="1" value="1000" />
-            <div class="timeline-ticks" aria-hidden="true">
-              <span>1000</span><span>1100</span><span>1200</span><span>1300</span><span>1400</span><span>1500</span>
-            </div>
-            <div class="timeline-actions">
-              <button type="button" id="play-button" class="play-button" aria-label="Play timeline"><span>▶</span></button>
-              <span>TRAVEL THROUGH TIME</span>
-              <span class="timeline-length">500 YEARS</span>
-            </div>
+            <nav class="timeline-controls" aria-label="Timeline navigation">
+              <button type="button" id="previous-era" class="timeline-step" aria-label="Previous era" disabled>← <span>PREVIOUS</span></button>
+              <span id="timeline-position" aria-live="polite">ERA 1 / 1</span>
+              <button type="button" id="next-era" class="timeline-step" aria-label="Next era"> <span>NEXT</span> →</button>
+            </nav>
           </div>
 
           <div class="divider"></div>
           <div class="story-content" aria-live="polite">
-            <div class="story-kicker"><span class="story-kicker-mark">✳</span><span id="story-date">c. 1000 CE</span></div>
-            <h2 id="story-title">The Chola<br /><em>watershed</em></h2>
-            <p id="story-description">A powerful Chola state is taking shape along the Kaveri. Its fertile delta, temple towns and ports connect the heartland to a wider Indian Ocean world.</p>
-            <div class="story-place"><span class="place-pin">⌖</span><span><b id="story-place-name">Thanjavur</b><small id="story-place-detail">Kaveri delta · Chola heartland</small></span><button type="button" id="focus-place" aria-label="Focus map on Thanjavur">↗</button></div>
+            <div class="story-kicker"><span class="story-kicker-mark">✳</span><span id="story-date">c. 10,000 BCE</span></div>
+            <h2 id="story-title">Deep<br /><em>prehistory</em></h2>
+            <p id="story-description">The region’s human story reaches far beyond written records. At this point on the timeline, communities lived through changing post-glacial landscapes; evidence is archaeological and uneven.</p>
+            <section id="election-results" class="election-results" aria-label="Assembly election results" hidden>
+              <div class="election-results-heading"><b>LEADING PARTY RESULTS</b><span id="election-seat-total"></span></div>
+              <div class="election-result-labels" aria-hidden="true"><span>PARTY</span><span>SEATS</span><span>VOTE %</span></div>
+              <div id="election-result-rows"></div>
+              <small id="election-note"></small>
+              <a id="election-source" target="_blank" rel="noreferrer">Source ↗</a>
+            </section>
+            <div class="story-place"><span class="place-pin">⌖</span><span><b id="story-place-name">Tirunelveli</b><small id="story-place-detail">Microlithic find area · not evidence of a contemporary city</small></span><button type="button" id="focus-place" aria-label="Focus map on Tirunelveli">↗</button></div>
           </div>
-          <div class="story-footer"><span id="event-count">4</span> PLACES TO DISCOVER <span class="footer-divider">·</span> DATES ARE APPROXIMATE</div>
+          <div class="story-footer"><span id="event-count">0</span> SITES IN FOCUS <span class="footer-divider">·</span> DATES ARE APPROXIMATE</div>
         </aside>
       </main>
       <footer class="bottom-bar">
-        <span>1000—1500 CE</span><span>THE MEDIEVAL TAMIL WORLD</span>        <span>DRAG THE MAP · SELECT A DISTRICT OR PLACE</span>
+        <span>10,000 BCE—PRESENT</span><span>THE TAMIL WORLD THROUGH TIME</span><span>DRAG THE MAP · SELECT A DISTRICT OR PLACE</span>
       </footer>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -95,9 +100,9 @@
           <button class="dialog-close" aria-label="Close">×</button>
           <div class="eyebrow">ABOUT THIS EXPERIENCE</div>
           <h2>A map is only<br />the <em>beginning.</em></h2>
-          <p>Explore the changing political and cultural landscape of Tamilakam between 1000 and 1500 CE. Move the timeline to see selected places and moments come into focus, or drag the map to look around.</p>
-          <p class="dialog-note">The district boundaries shown are present-day Tamil Nadu districts. Historical control zones are schematic overlays using those districts as visual guides, not precise historical borders. Dates and place positions are approximate.</p>
-          <p class="dialog-note"><b>Historical references:</b> <a href="https://whc.unesco.org/en/list/250/" target="_blank" rel="noreferrer">UNESCO, Great Living Chola Temples</a>; K. A. Nilakanta Sastri, <i>The Cholas</i>; Noboru Karashima (ed.), <i>A Concise History of South India</i> (2014). Ma’bar’s emergence and the date of Madurai’s capture remain debated.</p>
+          <p>Explore Tamil history from 10,000 BCE to the present. Use the previous and next controls to move between periods, or drag the map to look around.</p>
+          <p class="dialog-note">The basemap shows present-day Tamil Nadu districts. Prehistoric shading marks archaeological find areas, not territories; later political regions and campaign zones are schematic and use modern districts only as visual guides. Historical realms often extended beyond this map, and their borders changed over time. Ancient findspots and modern city locations do not always coincide exactly.</p>
+          <p class="dialog-note"><b>References:</b> <a href="https://en.wikipedia.org/wiki/History_of_Tamil_Nadu" target="_blank" rel="noreferrer">Wikipedia, “History of Tamil Nadu”</a>; <a href="https://en.wikipedia.org/wiki/Sangam_literature" target="_blank" rel="noreferrer">“Sangam literature”</a>; <a href="https://en.wikipedia.org/wiki/Pallava_dynasty" target="_blank" rel="noreferrer">“Pallava dynasty”</a>; <a href="https://en.wikipedia.org/wiki/Chera_dynasty" target="_blank" rel="noreferrer">“Chera dynasty”</a>; <a href="https://en.wikipedia.org/wiki/Kingdom_of_Mysore" target="_blank" rel="noreferrer">“Kingdom of Mysore”</a>; <a href="https://en.wikipedia.org/wiki/Anglo-Mysore_Wars" target="_blank" rel="noreferrer">“Anglo-Mysore wars”</a>; <a href="https://en.wikipedia.org/wiki/Elections_in_Tamil_Nadu" target="_blank" rel="noreferrer">Tamil Nadu assembly election summaries</a>; <a href="https://old.eci.gov.in/files/category/90-tamil-nadu/" target="_blank" rel="noreferrer">Election Commission of India, Tamil Nadu archives</a>; K. A. Nilakanta Sastri, <i>A History of South India</i>; R. Champakalakshmi, <i>Trade, Ideology and Urbanization: South India 300 BC to AD 1300</i>; Noboru Karashima (ed.), <i>A Concise History of South India</i> (2014); Eugene F. Irschick, <i>Politics and Social Conflict in South India</i> (1969); <a href="https://whc.unesco.org/en/list/250/" target="_blank" rel="noreferrer">UNESCO, Great Living Chola Temples</a>.</p>
           <button class="dialog-done">Continue exploring</button>
         </form>
       </dialog>

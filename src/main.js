@@ -1,103 +1,588 @@
 import * as THREE from 'three';
 import './style.css';
 
-const events = [
+const MIN_YEAR = -9999;
+const MAX_YEAR = 2026;
+const eventPoints = [
   {
-    start: 1000,
-    end: 1009,
-    date: 'c. 1000 CE',
+    start: MIN_YEAR,
+    date: 'c. 10,000 BCE',
+    title: 'Deep<br /><em>prehistory</em>',
+    description: 'The region’s human story reaches far beyond written records. At this point on the timeline, communities lived through changing post-glacial landscapes; evidence is archaeological and uneven.',
+    place: 'Tirunelveli',
+    detail: 'Microlithic find area · not evidence of a contemporary city',
+    sites: ['tirunelveli'],
+  },
+  {
+    start: -5999,
+    date: 'c. 6000–3000 BCE',
+    title: 'Small tools,<br /><em>changing lives</em>',
+    description: 'Microlithic stone tools are found across the region. Their makers were mobile communities whose lifeways varied with local environments.',
+    place: 'Tirunelveli',
+    detail: 'Microlithic period · dates vary by site',
+    sites: ['tirunelveli'],
+  },
+  {
+    start: -2999,
+    date: 'c. 3000–2500 BCE',
+    title: 'A long<br /><em>transition</em>',
+    description: 'Archaeological records show a gradual shift from microlithic tool traditions toward Neolithic lifeways. In Tamil Nadu, Neolithic communities date to around 2500 BCE.',
+    place: 'Palar Valley',
+    detail: 'Stone Age transitions · dates vary by site',
+    sites: ['palar'],
+  },
+  {
+    start: -1799,
+    date: 'c. 1800 BCE onward',
+    title: 'Iron Age<br /><em>landscapes</em>',
+    description: 'Burial monuments, including urn burials, mark Iron Age communities in parts of Tamil Nadu. Their dates and practices differ between sites.',
+    place: 'Adichanallur',
+    detail: 'Iron Age · megalithic burial traditions',
+    sites: ['adichanallur', 'kodumanal'],
+  },
+  {
+    start: -299,
+    date: 'c. 300 BCE–300 CE',
+    title: 'Chera, Chola<br />and <em>Pandya</em>',
+    description: 'Ashoka’s 3rd-century BCE inscriptions name the Cheras, Cholas and Pandyas. Early Tamil poetry evokes their courts, everyday life and seaborne trade; the Sangam corpus chronology remains debated.',
+    place: 'Karur',
+    detail: 'Sangam-era literature · chronology debated',
+    sites: ['karur', 'madurai', 'korkai', 'puhar', 'urayur'],
+  },
+  {
+    start: 301,
+    date: '4th–6th centuries',
+    title: 'A period of<br /><em>transition</em>',
+    description: 'The evidence for political change is fragmentary. Later sources describe Kalabhra rule, but its chronology and character remain debated as Pandya and Pallava power re-emerged.',
+    place: 'Kanchipuram',
+    detail: 'Post-Sangam centuries · sources are limited',
+    sites: ['kanchipuram', 'madurai'],
+  },
+  {
+    start: 600,
+    date: '7th–9th centuries',
+    title: 'Pallava and<br /><em>Pandya realms</em>',
+    description: 'Pallava power centred on Kanchipuram in the north, while Pandyas ruled from the south and Chera-related powers shaped the western region. Temple building and devotional Tamil poetry reshaped the cultural landscape.',
+    place: 'Madurai',
+    detail: 'Pallava north · Pandya south',
+    sites: ['kanchipuram', 'mamallapuram', 'madurai', 'karur'],
+  },
+  {
+    start: 850,
+    date: '9th century onward',
+    title: 'The Cholas<br /><em>rise again</em>',
+    description: 'The Chola line re-emerged as a major power in the 9th century, eventually displacing Pallava influence and expanding from the Kaveri region.',
+    place: 'Thanjavur',
+    detail: 'Early medieval Chola heartland',
+    sites: ['urayur', 'thanjavur', 'nagapattinam'],
+  },
+  {
+    start: 985,
+    date: 'c. 985 CE',
     title: 'Rajaraja’s Chola<br /><em>realm</em>',
     description: 'By 1000, the Cholas were already a major power. Under Rajaraja I (r. c. 985–1014), the Kaveri heartland supported an expanding realm, with temple building and campaigns across southern India.',
     place: 'Thanjavur',
     detail: 'Kaveri delta · Chola heartland',
-    sites: ['thanjavur', 'gangaikonda', 'nagapattinam', 'madurai'],
+    sites: ['thanjavur', 'gangaikonda', 'nagapattinam', 'madurai', 'kanchipuram'],
   },
   {
     start: 1010,
-    end: 1024,
     date: 'c. 1010 CE',
     title: 'Brihadisvara<br />at <em>Thanjavur</em>',
     description: 'Rajaraja I’s Brihadisvara Temple was built between 1003 and 1010. Its monumental tower and inscriptions record both royal devotion and the resources of the Chola state.',
     place: 'Thanjavur',
     detail: 'Brihadisvara Temple · consecrated c. 1010',
-    sites: ['thanjavur', 'gangaikonda', 'nagapattinam', 'madurai'],
+    sites: ['thanjavur', 'gangaikonda', 'nagapattinam', 'madurai', 'kanchipuram'],
   },
   {
     start: 1025,
-    end: 1070,
     date: 'c. 1025 CE',
     title: 'A new capital<br />rises <em>east</em>',
     description: 'After a northern campaign reaching the Ganges around 1022, Rajendra I established Gangaikonda Cholapuram as a new Chola capital around 1025. It remained an important royal centre for centuries.',
     place: 'Gangaikonda Cholapuram',
     detail: 'New Chola capital · founded c. 1025',
-    sites: ['gangaikonda', 'thanjavur', 'nagapattinam', 'madurai'],
+    sites: ['gangaikonda', 'thanjavur', 'nagapattinam', 'madurai', 'kanchipuram'],
   },
   {
     start: 1071,
-    end: 1200,
-    date: '11th–12th centuries',
+    date: 'late 11th–12th centuries',
     title: 'A Chola order<br />in <em>change</em>',
     description: 'Chola power continued under successors including Kulottunga I (r. 1070–1122), while alliances and regional influence shifted. Temple patronage and coastal trade remained central to life in the Kaveri region.',
     place: 'Nagapattinam',
     detail: 'Coastal port · Bay of Bengal',
-    sites: ['nagapattinam', 'thanjavur', 'gangaikonda', 'madurai'],
+    sites: ['nagapattinam', 'thanjavur', 'gangaikonda', 'madurai', 'kanchipuram'],
   },
   {
     start: 1201,
-    end: 1250,
     date: 'early 13th century',
     title: 'The Pandyas<br />return to <em>power</em>',
     description: 'As Chola authority weakened, Pandya rulers based at Madurai reasserted power. This was a gradual, contested shift through the 13th century—not a single change of rulers.',
     place: 'Madurai',
     detail: 'Pandya centre · southern Tamilakam',
-    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda'],
+    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda', 'gingee'],
   },
   {
     start: 1251,
-    end: 1300,
     date: 'mid-to-late 13th century',
     title: 'A southern<br /><em>ascendancy</em>',
     description: 'Under rulers including Jatavarman Sundara Pandya I (r. c. 1251–1268), Pandya power reached a high point across the south. Chola rule is conventionally dated to its end around 1279, amid continuing regional rivalries.',
     place: 'Madurai',
     detail: 'Pandya capital · peak of 13th-century power',
-    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda'],
+    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda', 'gingee'],
   },
   {
     start: 1301,
-    end: 1370,
     date: '1311–c. 1335',
     title: 'Madurai in<br /><em>transition</em>',
     description: 'A Delhi Sultanate campaign reached the far south in 1311 amid Pandya succession struggles. Around 1335, Jalal al-Din Ahsan Khan declared the Sultanate of Ma’bar independent at Madurai; accounts differ on its exact founding date.',
     place: 'Madurai',
     detail: 'Sultanate of Ma’bar · founded c. 1335',
-    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda'],
+    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda', 'gingee'],
   },
   {
     start: 1371,
-    end: 1500,
     date: '1370s onward',
     title: 'Vijayanagara<br /><em>moves south</em>',
     description: 'Kumara Kampana’s campaigns brought the Madurai Sultanate to an end in the late 1370s. The exact date of Madurai’s capture is debated, but Vijayanagara authority expanded into the Tamil country while local institutions continued under a new political order.',
     place: 'Madurai',
     detail: 'Vijayanagara campaigns · late 14th century',
-    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda'],
+    sites: ['madurai', 'thanjavur', 'nagapattinam', 'gangaikonda', 'gingee'],
+  },
+  {
+    start: 1529,
+    date: '16th century',
+    title: 'Nayaka courts<br /><em>take shape</em>',
+    description: 'As Vijayanagara authority changed, Nayaka rulers established powerful regional courts, including at Madurai. Their patronage left a lasting mark on temples, cities and the arts.',
+    place: 'Madurai',
+    detail: 'Madurai Nayaka period · dates are approximate',
+    sites: ['madurai', 'thanjavur', 'gingee', 'chennai'],
+  },
+  {
+    start: 1640,
+    date: '17th–18th centuries',
+    title: 'Coastal powers<br /><em>shift</em>',
+    description: 'European trading companies built coastal footholds, including Fort St. George at Madras from 1640. Company influence grew through trade, diplomacy and conflict with regional powers.',
+    place: 'Chennai',
+    detail: 'Madras · founded as a Company settlement in 1639–40',
+    sites: ['chennai', 'arcot', 'thanjavur'],
+  },
+  {
+    start: 1767,
+    date: '1767–1799',
+    title: 'Mysore and<br /><em>the Company</em>',
+    description: 'Four Anglo-Mysore wars drew the East India Company and Mysore into conflict across the south. Coimbatore, Dindigul and the western approaches changed hands or became campaign routes; control shifted repeatedly.',
+    place: 'Coimbatore',
+    detail: 'Anglo-Mysore Wars · campaigns and shifting control',
+    sites: ['coimbatore', 'dindigul', 'salem', 'krishnagiri', 'chennai'],
+  },
+  {
+    start: 1801,
+    date: '19th century',
+    title: 'Company rule<br /><em>expands</em>',
+    description: 'The East India Company extended its administration across much of the Tamil region. Colonial rule transformed land revenue, transport, education and the growth of towns.',
+    place: 'Tamil Nadu',
+    detail: 'Madras Presidency · colonial administration',
+    sites: ['chennai', 'arcot', 'coimbatore', 'madurai'],
+  },
+  {
+    start: 1858,
+    date: '1858–1915',
+    title: 'A new public<br /><em>world</em>',
+    description: 'After power passed to the British Crown in 1858, railways, print and new institutions reshaped public life in the Madras Presidency, alongside continuing colonial inequality.',
+    place: 'Chennai',
+    detail: 'Madras Presidency · under the British Crown',
+    sites: ['chennai', 'madurai', 'coimbatore'],
+  },
+  {
+    start: 1916,
+    date: '1916',
+    title: 'The Justice<br /><em>Party</em>',
+    description: 'The South Indian Liberal Federation, widely known as the Justice Party, was founded in Madras. It became an important force in non-Brahmin political representation and the later Dravidian movement.',
+    place: 'Chennai',
+    detail: 'Madras · political organizing',
+    sites: ['chennai'],
+  },
+  {
+    start: 1925,
+    date: '1925 onward',
+    title: 'Self-Respect<br /><em>and reform</em>',
+    description: 'E. V. Ramasamy launched the Self-Respect Movement, challenging caste hierarchy and social orthodoxy. Tamil language politics and anti-caste movements grew into influential public forces.',
+    place: 'Tamil Nadu',
+    detail: 'Self-Respect Movement · social reform',
+    sites: ['chennai'],
+  },
+  {
+    start: 1947,
+    date: '1947–1951',
+    title: 'Independence<br /><em>and a new state</em>',
+    description: 'India became independent in 1947. The Tamil-speaking region formed part of Madras State, whose boundaries and political institutions changed in the years that followed.',
+    place: 'Chennai',
+    detail: 'Madras State · independent India',
+    sites: ['chennai'],
+  },
+  {
+    start: 1956,
+    date: '1956',
+    title: 'Borders redrawn<br /><em>by language</em>',
+    description: 'The States Reorganisation Act reshaped state boundaries along linguistic lines. The Tamil-speaking core of Madras State took a form closer to today’s Tamil Nadu.',
+    place: 'Tamil Nadu',
+    detail: 'States Reorganisation · 1956',
+    sites: ['chennai'],
+  },
+  {
+    start: 1969,
+    date: '1969',
+    title: 'Tamil Nadu<br /><em>takes its name</em>',
+    description: 'Madras State was officially renamed Tamil Nadu on 14 January 1969. The name means “Tamil country,” linking the modern state to a much older regional and linguistic identity.',
+    place: 'Tamil Nadu',
+    detail: 'State renamed · 14 January 1969',
+    sites: ['chennai', 'madurai', 'coimbatore', 'thanjavur'],
+  },
+  {
+    start: 2000,
+    date: '2000',
+    title: 'A new<br /><em>millennium</em>',
+    description: 'At the turn of the 21st century, Tamil Nadu was a state of the Republic of India, with Chennai as its capital and Tamil as its official language.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu · turn of the 21st century',
+    sites: ['chennai', 'madurai', 'coimbatore', 'thanjavur'],
   },
 ];
+const electionEvents = [
+  {
+    start: 1952,
+    date: '1952 · First Assembly election',
+    title: 'A new era<br /><em>of voting</em>',
+    description: 'The first post-independence Madras State election used universal adult franchise. Its 375-seat state included territories beyond today’s Tamil Nadu. Congress won the most seats; the CPI and independents each won 62. The DMK did not contest as a party, while a Justice Party remnant won one seat.',
+    place: 'Chennai',
+    detail: 'Madras State · first election under universal adult franchise',
+    sites: ['chennai'],
+    election: {
+      seats: 375,
+      results: [
+        { party: 'Congress (INC)', seats: 152, vote: '34.88%' },
+        { party: 'Communist Party of India', seats: 62, vote: '13.18%' },
+        { party: 'Independents', seats: 62, vote: '23.75%' },
+        { party: 'Kisan Mazdoor Praja Party', seats: 35, vote: '9.00%' },
+        { party: 'Justice Party', seats: 1, vote: '0.41%' },
+      ],
+      note: 'Madras State boundaries were larger than today’s Tamil Nadu; DMK-backed candidates ran under other labels.',
+      source: 'https://en.wikipedia.org/wiki/1952_Madras_State_Legislative_Assembly_election',
+    },
+  },
+  {
+    start: 1957,
+    date: '1957 · Assembly election',
+    title: 'Congress<br /><em>holds power</em>',
+    description: 'Congress retained the Madras State government. The DMK contested through candidates labelled as independents, whose wins are grouped in the independent total.',
+    place: 'Chennai',
+    detail: 'Madras State Assembly · 205 seats',
+    sites: ['chennai'],
+    election: {
+      seats: 205,
+      results: [
+        { party: 'Congress (INC)', seats: 151, vote: '45.34%' },
+        { party: 'Independents (incl. DMK candidates)', seats: 48, vote: '44.62%' },
+        { party: 'Communist Party of India', seats: 4, vote: '7.40%' },
+      ],
+    },
+  },
+  {
+    start: 1962,
+    date: '1962 · Assembly election',
+    title: 'The opposition<br /><em>gathers strength</em>',
+    description: 'Congress remained the largest party, while the DMK became the principal opposition with 50 seats. The election preceded the major political change of 1967.',
+    place: 'Chennai',
+    detail: 'Madras State Assembly · 206 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 206,
+      results: [
+        { party: 'Congress (INC)', seats: 139, vote: '46.14%' },
+        { party: 'DMK', seats: 50, vote: '27.10%' },
+        { party: 'Swatantra Party', seats: 6, vote: '7.82%' },
+      ],
+    },
+  },
+  {
+    start: 1967,
+    date: '1967 · Assembly election',
+    title: 'A political<br /><em>turning point</em>',
+    description: 'The DMK defeated Congress and formed the government, beginning a new era in state politics and the growing influence of Dravidian parties.',
+    place: 'Chennai',
+    detail: 'Madras State Assembly · 234 seats',
+    sites: ['chennai', 'madurai', 'coimbatore', 'thanjavur'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'DMK', seats: 137, vote: '40.69%' },
+        { party: 'Congress (INC)', seats: 51, vote: '41.10%' },
+        { party: 'Swatantra Party', seats: 20, vote: '5.30%' },
+      ],
+    },
+  },
+  {
+    start: 1971,
+    date: '1971 · Assembly election',
+    title: 'The DMK<br /><em>returns</em>',
+    description: 'The DMK won a second consecutive term. Congress had split into factions, and the Congress (Organisation) became the second-largest party.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'DMK', seats: 184, vote: '48.58%' },
+        { party: 'Congress (Organisation)', seats: 15, vote: '34.99%' },
+        { party: 'Communist Party of India', seats: 8, vote: '2.32%' },
+      ],
+    },
+  },
+  {
+    start: 1977,
+    date: '1977 · Assembly election',
+    title: 'AIADMK<br /><em>takes office</em>',
+    description: 'The AIADMK, founded by M. G. Ramachandran, won its first Assembly election and formed the government. The DMK and Congress were the next largest parties.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'AIADMK', seats: 130, vote: '30.36%' },
+        { party: 'DMK', seats: 48, vote: '24.89%' },
+        { party: 'Congress (INC)', seats: 27, vote: '17.50%' },
+      ],
+    },
+  },
+  {
+    start: 1980,
+    date: '1980 · Assembly election',
+    title: 'AIADMK<br /><em>continues</em>',
+    description: 'The AIADMK retained power. The DMK and Congress (Indira) followed among the largest parties.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'AIADMK', seats: 129, vote: '38.75%' },
+        { party: 'DMK', seats: 37, vote: '22.10%' },
+        { party: 'Congress (Indira)', seats: 31, vote: '20.92%' },
+      ],
+    },
+  },
+  {
+    start: 1984,
+    date: '1984 · Assembly election',
+    title: 'A third AIADMK<br /><em>term</em>',
+    description: 'The AIADMK won another term. Congress secured 61 seats and the DMK 24.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'AIADMK', seats: 132, vote: '37.03%' },
+        { party: 'Congress (INC)', seats: 61, vote: '16.28%' },
+        { party: 'DMK', seats: 24, vote: '29.34%' },
+      ],
+    },
+  },
+  {
+    start: 1989,
+    date: '1989 · Assembly election',
+    title: 'The DMK<br /><em>returns to power</em>',
+    description: 'The DMK formed the government. The AIADMK had split into factions after M. G. Ramachandran’s death; the leading AIADMK faction and Congress were the next largest parties.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'DMK', seats: 150, vote: '33.18%' },
+        { party: 'AIADMK', seats: 29, vote: '21.77%' },
+        { party: 'Congress (INC)', seats: 26, vote: '19.83%' },
+      ],
+    },
+  },
+  {
+    start: 1991,
+    date: '1991 · Assembly election',
+    title: 'AIADMK<br /><em>returns</em>',
+    description: 'The AIADMK won a landslide victory. Congress won 60 seats, while the DMK was reduced to two.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'AIADMK', seats: 164, vote: '44.39%' },
+        { party: 'Congress (INC)', seats: 60, vote: '15.19%' },
+        { party: 'DMK', seats: 2, vote: '22.46%' },
+      ],
+    },
+  },
+  {
+    start: 1996,
+    date: '1996 · Assembly election',
+    title: 'The DMK<br /><em>sweeps the state</em>',
+    description: 'The DMK won a decisive majority. The newly formed Tamil Maanila Congress became the second-largest party, with the CPI also represented.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'DMK', seats: 173, vote: '42.07%' },
+        { party: 'Tamil Maanila Congress', seats: 39, vote: '9.30%' },
+        { party: 'Communist Party of India', seats: 8, vote: '2.12%' },
+      ],
+    },
+  },
+  {
+    start: 2001,
+    date: '2001 · Assembly election',
+    title: 'AIADMK<br /><em>forms government</em>',
+    description: 'The AIADMK won the election, with the DMK and Tamil Maanila Congress among the next largest parties.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'AIADMK', seats: 132, vote: '31.44%' },
+        { party: 'DMK', seats: 31, vote: '30.92%' },
+        { party: 'Tamil Maanila Congress', seats: 23, vote: '6.73%' },
+      ],
+    },
+  },
+  {
+    start: 2006,
+    date: '2006 · Assembly election',
+    title: 'A coalition<br /><em>government</em>',
+    description: 'The DMK became the largest party, but fell short of a majority and formed a government with alliance support. AIADMK and Congress were also among the largest parties.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'DMK', seats: 96, vote: '26.46%' },
+        { party: 'AIADMK', seats: 61, vote: '32.64%' },
+        { party: 'Congress (INC)', seats: 34, vote: '8.38%' },
+      ],
+    },
+  },
+  {
+    start: 2011,
+    date: '2011 · Assembly election',
+    title: 'AIADMK<br /><em>returns to power</em>',
+    description: 'The AIADMK-led alliance won a large majority. The DMDK became the second-largest party, ahead of the DMK.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'AIADMK', seats: 150, vote: '38.40%' },
+        { party: 'DMDK', seats: 29, vote: '7.88%' },
+        { party: 'DMK', seats: 23, vote: '22.39%' },
+      ],
+    },
+  },
+  {
+    start: 2016,
+    date: '2016 · Assembly election',
+    title: 'AIADMK<br /><em>holds its majority</em>',
+    description: 'The AIADMK won consecutive terms for the first time in decades. The DMK and Congress followed among the largest parties.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'AIADMK', seats: 136, vote: '41.06%' },
+        { party: 'DMK', seats: 89, vote: '31.86%' },
+        { party: 'Congress (INC)', seats: 8, vote: '6.42%' },
+      ],
+    },
+  },
+  {
+    start: 2021,
+    date: '2021 · Assembly election',
+    title: 'The DMK<br /><em>returns</em>',
+    description: 'The DMK won the election, ending a decade of AIADMK government. AIADMK won 66 seats and Congress 18.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'DMK', seats: 133, vote: '37.70%' },
+        { party: 'AIADMK', seats: 66, vote: '33.29%' },
+        { party: 'Congress (INC)', seats: 18, vote: '4.27%' },
+      ],
+    },
+  },
+  {
+    start: 2026,
+    date: '2026 · Assembly election',
+    title: 'A new party<br /><em>leads the house</em>',
+    description: 'Tamilaga Vettri Kazhagam (TVK) became the largest party in its first election, winning 108 seats—short of the 118 needed for a majority. DMK won 59 and AIADMK 47.',
+    place: 'Chennai',
+    detail: 'Tamil Nadu Assembly · 234 seats',
+    sites: ['chennai', 'madurai'],
+    election: {
+      seats: 234,
+      results: [
+        { party: 'Tamilaga Vettri Kazhagam', seats: 108, vote: '34.92%' },
+        { party: 'DMK', seats: 59, vote: '24.19%' },
+        { party: 'AIADMK', seats: 47, vote: '21.21%' },
+      ],
+      note: 'Party seat totals; alliance totals differ.',
+      source: 'https://en.wikipedia.org/wiki/2026_Tamil_Nadu_Legislative_Assembly_election',
+    },
+  },
+];
+const events = [...eventPoints, ...electionEvents]
+  .sort((a, b) => a.start - b.start)
+  .map((event, index, timeline) => ({
+  ...event,
+  end: timeline[index + 1] ? timeline[index + 1].start - 1 : MAX_YEAR,
+}));
 
 const sites = [
-  { id: 'thanjavur', name: 'Thanjavur', lon: 79.1378, lat: 10.7867, color: '#f0b765' },
-  { id: 'gangaikonda', name: 'Gangaikonda Cholapuram', lon: 79.452, lat: 11.203, color: '#e5c27b' },
-  { id: 'nagapattinam', name: 'Nagapattinam', lon: 79.844, lat: 10.767, color: '#d9a85e' },
-  { id: 'madurai', name: 'Madurai', lon: 78.1198, lat: 9.9252, color: '#ca9472' },
+  { id: 'tirunelveli', name: 'Tirunelveli', lon: 77.7567, lat: 8.7139, color: '#22c55e', detail: 'Microlith finds · regional archaeological record' },
+  { id: 'palar', name: 'Palar Valley', lon: 79.2, lat: 12.6, color: '#c084fc', detail: 'Neolithic finds near the Palar River' },
+  { id: 'adichanallur', name: 'Adichanallur', lon: 77.82, lat: 8.63, color: '#f43f5e', detail: 'Iron Age burial site · dates vary by context' },
+  { id: 'kodumanal', name: 'Kodumanal', lon: 77.47, lat: 11.03, color: '#84cc16', detail: 'Iron Age settlement and burial site' },
+  { id: 'karur', name: 'Karur', lon: 78.0766, lat: 10.96, color: '#facc15', detail: 'Early historic centre · Chera association debated' },
+  { id: 'korkai', name: 'Korkai', lon: 78.05, lat: 8.65, color: '#3b82f6', detail: 'Pandya port in early Tamil sources' },
+  { id: 'puhar', name: 'Puhar (Kaveripattinam)', lon: 79.85, lat: 11.14, color: '#ec4899', detail: 'Chola port · ancient shoreline and site locations vary', labelOffset: [0.18, 0.23] },
+  { id: 'urayur', name: 'Uraiyur', lon: 78.68, lat: 10.82, color: '#14b8a6', detail: 'Early Chola centre near modern Tiruchirappalli', labelOffset: [-0.3, -0.18] },
+  { id: 'kanchipuram', name: 'Kanchipuram', lon: 79.7036, lat: 12.8185, color: '#fb7185', detail: 'Pallava capital and major religious centre', labelOffset: [-0.45, 0.18] },
+  { id: 'mamallapuram', name: 'Mamallapuram', lon: 80.19, lat: 12.62, color: '#6366f1', detail: 'Pallava port and monument complex', labelOffset: [0.3, -0.12] },
+  { id: 'thanjavur', name: 'Thanjavur', lon: 79.1378, lat: 10.7867, color: '#f97316', detail: 'Chola capital and Kaveri delta centre' },
+  { id: 'gangaikonda', name: 'Gangaikonda Cholapuram', lon: 79.452, lat: 11.203, color: '#a855f7', detail: 'Rajendra I’s Chola capital', labelOffset: [0.3, 0.2] },
+  { id: 'nagapattinam', name: 'Nagapattinam', lon: 79.844, lat: 10.767, color: '#06b6d4', detail: 'Bay of Bengal port', labelOffset: [-0.38, -0.2] },
+  { id: 'madurai', name: 'Madurai', lon: 78.1198, lat: 9.9252, color: '#ef4444', detail: 'Pandya capital and long-standing urban centre' },
+  { id: 'gingee', name: 'Gingee', lon: 79.42, lat: 12.25, color: '#8b5cf6', detail: 'Fort and regional centre in northern Tamil country' },
+  { id: 'chennai', name: 'Chennai', lon: 80.2707, lat: 13.0827, color: '#38bdf8', detail: 'Madras · East India Company settlement from 1639–40', labelOffset: [0.3, 0.18] },
+  { id: 'arcot', name: 'Arcot', lon: 79.32, lat: 12.91, color: '#a3e635', detail: 'Carnatic political centre' },
+  { id: 'coimbatore', name: 'Coimbatore', lon: 76.96, lat: 11.0168, color: '#34d399', detail: 'Kongu region · Anglo-Mysore campaign area' },
+  { id: 'dindigul', name: 'Dindigul', lon: 77.96, lat: 10.3673, color: '#f472b6', detail: 'Fortified town contested in 18th-century campaigns' },
+  { id: 'salem', name: 'Salem', lon: 78.146, lat: 11.6643, color: '#60a5fa', detail: 'Kongu and Mysore–Company frontier region' },
+  { id: 'krishnagiri', name: 'Krishnagiri', lon: 78.22, lat: 12.52, color: '#fb923c', detail: 'Northern frontier and campaign corridor' },
 ];
 
-const slider = document.querySelector('#year-slider');
+const previousEraButton = document.querySelector('#previous-era');
+const nextEraButton = document.querySelector('#next-era');
 const mapElement = document.querySelector('#map');
 const markerMeshes = new Map();
-let activeEvent = events[0];
-let activeSiteId = 'thanjavur';
-let playing = false;
-let playTimer;
+let activeEvent = null;
+let activeEventIndex = 0;
+let activeSiteId = null;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#101b20');
@@ -135,16 +620,103 @@ const southernDistricts = [
   'Dindigul', 'Kanniyakumari', 'Madurai', 'Ramanathapuram', 'Sivaganga', 'Theni',
   'Tenkasi', 'Tirunelveli', 'Thoothukudi', 'Virudhunagar',
 ];
-const cholaColor = '#e8a44e';
-const pandyaColor = '#48aa9a';
-const maduraiColor = '#a17bc6';
-const vijayanagaraColor = '#cf7675';
-const contestedColor = '#9b9b8a';
+const cholaColor = '#d97706';
+const pandyaColor = '#0d9488';
+const cheraColor = '#16a34a';
+const pallavaColor = '#2563eb';
+const mabarColor = '#7c3aed';
+const vijayanagaraColor = '#c0265a';
+const archaeologicalColor = '#cbd5e1';
+const maduraiNayakColor = '#f97316';
+const thanjavurNayakColor = '#eab308';
+const gingeeNayakColor = '#22c55e';
+const marathaColor = '#a855f7';
+const mysoreColor = '#dc2626';
+const britishColor = '#1e3a8a';
+const pudukkottaiColor = '#e879f9';
+const contestedColor = '#64748b';
 const northernCholaArea = northWestDistricts.concat(kaveriDistricts);
 const southernPandyaArea = southernDistricts;
 const transitionPandyaArea = southernDistricts.concat(['Pudukkottai', 'Thanjavur', 'Thiruvarur']);
 const centralPandyaArea = southernDistricts.concat(kaveriDistricts);
+const northernDistricts = [
+  'Chengalpattu', 'Chennai', 'Dharmapuri', 'Kallakurichi', 'Kanchipuram',
+  'Krishnagiri', 'Ranipet', 'Thiruvallur', 'Tirupathur', 'Tiruvannamalai',
+  'Vellore', 'Villupuram',
+];
+const konguDistricts = ['Coimbatore', 'Erode', 'Karur', 'Namakkal', 'The Nilgiris', 'Tiruppur'];
+const earlyCheraArea = konguDistricts;
+const earlyCholaArea = [
+  'Ariyalur', 'Cuddalore', 'Mayiladuthurai', 'Nagapattinam', 'Perambalur',
+  'Pudukkottai', 'Thanjavur', 'Thiruvarur', 'Tiruchirappalli',
+];
+const pallavaArea = northernDistricts;
+const allTamilDistricts = [...new Set(northWestDistricts.concat(kaveriDistricts, southernDistricts))];
+const companyArea = allTamilDistricts.filter((district) => district !== 'Pudukkottai');
 const historyStages = [
+  {
+    start: MIN_YEAR,
+    end: -6000,
+    zones: [
+      { label: 'Microlithic find area · Tirunelveli', color: archaeologicalColor, districts: ['Tirunelveli'] },
+    ],
+    note: 'Find areas only; these are not political borders or evidence of contemporary cities.',
+  },
+  {
+    start: -5999,
+    end: -3000,
+    zones: [
+      { label: 'Microlithic finds · archaeological sites', color: archaeologicalColor, districts: ['Thiruvallur', 'Tirunelveli'] },
+    ],
+    note: 'Archaeological find areas only; dates and distributions vary by site.',
+  },
+  {
+    start: -2999,
+    end: -1800,
+    zones: [
+      { label: 'Neolithic finds · Palar valley', color: archaeologicalColor, districts: ['Kanchipuram', 'Ranipet', 'Vellore'] },
+    ],
+    note: 'Archaeological find areas only; not a Neolithic political territory.',
+  },
+  {
+    start: -1799,
+    end: -300,
+    zones: [
+      { label: 'Iron Age / megalithic site areas', color: archaeologicalColor, districts: ['Coimbatore', 'Erode', 'Kanchipuram', 'Tirunelveli', 'Tiruppur', 'Thoothukudi', 'Villupuram'] },
+    ],
+    note: 'Burial and settlement sites are shown as find areas, not borders.',
+  },
+  {
+    start: -299,
+    end: 300,
+    zones: [
+      { label: 'Chera sphere · western region', color: cheraColor, districts: earlyCheraArea },
+      { label: 'Chola sphere · Kaveri region', color: cholaColor, districts: earlyCholaArea },
+      { label: 'Pandya sphere · south', color: pandyaColor, districts: southernPandyaArea },
+    ],
+    note: 'Approximate spheres within today’s state; historical realms extended beyond this map.',
+  },
+  {
+    start: 600,
+    end: 849,
+    zones: [
+      { label: 'Pallava realm · north', color: pallavaColor, districts: pallavaArea },
+      { label: 'Chera / Kongu region · west', color: cheraColor, districts: earlyCheraArea },
+      { label: 'Pandya realm · south', color: pandyaColor, districts: southernPandyaArea },
+    ],
+    note: 'Regional spheres are schematic; historic borders were not modern district lines.',
+  },
+  {
+    start: 850,
+    end: 999,
+    zones: [
+      { label: 'Pallava realm · north', color: pallavaColor, districts: pallavaArea },
+      { label: 'Chola resurgence · Kaveri', color: cholaColor, districts: earlyCholaArea },
+      { label: 'Chera / Kongu region · west', color: cheraColor, districts: earlyCheraArea },
+      { label: 'Pandya realm · south', color: pandyaColor, districts: southernPandyaArea },
+    ],
+    note: 'Approximate regional spheres during a period of shifting alliances.',
+  },
   {
     start: 1000,
     end: 1199,
@@ -192,7 +764,7 @@ const historyStages = [
     start: 1335,
     end: 1377,
     zones: [
-      { label: 'Ma’bar / Madurai Sultanate · approximate sphere', color: maduraiColor, districts: centralPandyaArea },
+      { label: 'Ma’bar / Madurai Sultanate · approximate sphere', color: mabarColor, districts: centralPandyaArea },
       { label: 'Other regional powers', color: contestedColor, districts: northWestDistricts },
     ],
     note: 'Extent and dates vary across historical accounts.',
@@ -204,6 +776,52 @@ const historyStages = [
       { label: 'Vijayanagara authority · broad regional reach', color: vijayanagaraColor, districts: northernCholaArea.concat(southernDistricts) },
     ],
     note: 'A broad sphere of authority, not a surveyed border.',
+  },
+  {
+    start: 1501,
+    end: 1528,
+    zones: [
+      { label: 'Vijayanagara authority · broad regional reach', color: vijayanagaraColor, districts: allTamilDistricts },
+    ],
+    note: 'A broad sphere of authority, not a surveyed border.',
+  },
+  {
+    start: 1529,
+    end: 1649,
+    zones: [
+      { label: 'Gingee Nayaka sphere · north', color: gingeeNayakColor, districts: northernDistricts },
+      { label: 'Thanjavur Nayaka sphere · Kaveri', color: thanjavurNayakColor, districts: kaveriDistricts },
+      { label: 'Madurai Nayaka sphere · south', color: maduraiNayakColor, districts: southernDistricts },
+    ],
+    note: 'Nayaka spheres are approximate; their territories changed over time.',
+  },
+  {
+    start: 1650,
+    end: 1766,
+    zones: [
+      { label: 'Thanjavur Maratha kingdom · delta', color: marathaColor, districts: kaveriDistricts },
+      { label: 'Regional successor states · uncertain reach', color: contestedColor, districts: northernDistricts.concat(southernDistricts) },
+    ],
+    note: 'Power was divided among successor states; these are not precise boundaries.',
+  },
+  {
+    start: 1767,
+    end: 1800,
+    zones: [
+      { label: 'Mysore sphere / campaign region', color: mysoreColor, districts: ['Coimbatore', 'Dindigul', 'Erode', 'Salem'] },
+      { label: 'East India Company · Madras environs', color: britishColor, districts: ['Chengalpattu', 'Chennai', 'Kanchipuram', 'Thiruvallur'] },
+      { label: 'Mysore–Company frontier / campaigns', color: contestedColor, districts: ['Dharmapuri', 'Krishnagiri', 'Ranipet', 'Tirupathur', 'Tiruvannamalai', 'Vellore'] },
+    ],
+    note: 'Anglo-Mysore campaign areas; control shifted repeatedly, not fixed borders.',
+  },
+  {
+    start: 1801,
+    end: 1947,
+    zones: [
+      { label: 'Madras Presidency · British administration', color: britishColor, districts: companyArea },
+      { label: 'Pudukkottai · princely state', color: pudukkottaiColor, districts: ['Pudukkottai'] },
+    ],
+    note: 'The Madras Presidency extended well beyond this map; Pudukkottai retained princely status.',
   },
 ];
 
@@ -309,7 +927,7 @@ async function initializeDistrictMap() {
 
     const historicalDistrict = new THREE.Mesh(
       district.geometry,
-      new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.62, depthWrite: false, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.82, depthWrite: false, side: THREE.DoubleSide }),
     );
     historicalDistrict.position.z = -0.125;
     historicalDistrict.visible = false;
@@ -361,12 +979,13 @@ async function initializeDistrictMap() {
     markerMeshes.set(`${site.id}-halo`, halo);
 
     const label = makeLabel(site.name);
-    label.position.set(site.x + 0.14, site.y + 0.12, 0.2);
+    const [labelOffsetX, labelOffsetY] = site.labelOffset ?? [0.14, 0.12];
+    label.position.set(site.x + labelOffsetX, site.y + labelOffsetY, 0.2);
     label.userData.siteId = site.id;
     mapGroup.add(label);
   }
 
-  setYear(1000);
+  setEra(0);
   animate();
 }
 
@@ -409,17 +1028,22 @@ function resize() {
 new ResizeObserver(resize).observe(mapElement);
 resize();
 
-function setYear(year) {
-  const selected = events.find((event) => year >= event.start && year <= event.end) ?? events[events.length - 1];
-  if (selected !== activeEvent) {
-    activeEvent = selected;
-    activeSiteId = sites.find((site) => site.name === selected.place)?.id ?? 'madurai';
-    renderStory();
-  }
-  document.querySelector('#current-year').textContent = year;
+function setEra(index) {
+  if (index < 0 || index >= events.length) return;
+  activeEventIndex = index;
+  activeEvent = events[index];
+  activeSiteId = sites.find((site) => site.name === activeEvent.place)?.id ?? null;
+  renderStory();
+
+  const year = activeEvent.start;
+  const isBCE = year <= 0;
+  const displayedYear = isBCE ? 1 - year : year;
+  document.querySelector('#current-year').textContent = displayedYear.toLocaleString('en-US');
+  document.querySelector('#year-suffix').textContent = isBCE ? 'BCE' : 'CE';
+  document.querySelector('#timeline-position').textContent = `ERA ${index + 1} / ${events.length}`;
+  previousEraButton.disabled = index === 0;
+  nextEraButton.disabled = index === events.length - 1;
   updateHistoricalTerritories(year);
-  const progress = ((year - 1000) / 500) * 100;
-  slider.style.setProperty('--progress', `${progress}%`);
   document.querySelector('#event-count').textContent = activeEvent.sites.length;
   for (const site of sites) {
     const active = activeEvent.sites.includes(site.id);
@@ -434,9 +1058,10 @@ function setYear(year) {
 }
 
 function updateHistoricalTerritories(year) {
-  const stage = historyStages.find((item) => year >= item.start && year <= item.end) ?? historyStages[historyStages.length - 1];
+  const stage = historyStages.find((item) => year >= item.start && year <= item.end);
+  const zones = stage?.zones ?? [];
   const districtZones = new Map();
-  for (const zone of stage.zones) {
+  for (const zone of zones) {
     for (const districtName of zone.districts) districtZones.set(districtName, zone);
   }
   for (const [districtName, mesh] of historicalDistrictMeshes) {
@@ -447,7 +1072,7 @@ function updateHistoricalTerritories(year) {
 
   const legend = document.querySelector('#history-legend-items');
   legend.replaceChildren();
-  for (const zone of stage.zones) {
+  for (const zone of zones) {
     const item = document.createElement('span');
     item.className = 'history-legend-item';
     const swatch = document.createElement('i');
@@ -457,45 +1082,73 @@ function updateHistoricalTerritories(year) {
     item.append(swatch, label);
     legend.append(item);
   }
-  document.querySelector('#history-period-note').textContent = stage.note;
+  document.querySelector('#history-period-note').textContent = stage?.note
+    ?? 'No confident territorial overlay for this period; see the archaeological and city markers.';
+
+  const cityLegend = document.querySelector('#city-legend-items');
+  cityLegend.replaceChildren();
+  const cityHeading = document.querySelector('#city-legend-heading');
+  cityHeading.hidden = activeEvent.sites.length === 0;
+  for (const siteId of activeEvent.sites) {
+    const site = sites.find((item) => item.id === siteId);
+    if (!site) throw new Error(`Unknown historical place in timeline: ${siteId}`);
+    const item = document.createElement('span');
+    item.className = 'city-legend-item';
+    const swatch = document.createElement('i');
+    swatch.style.backgroundColor = site.color;
+    const label = document.createElement('span');
+    label.textContent = site.name;
+    item.append(swatch, label);
+    cityLegend.append(item);
+  }
 }
 
 function renderStory() {
   document.querySelector('#story-date').textContent = activeEvent.date;
   document.querySelector('#story-title').innerHTML = activeEvent.title;
   document.querySelector('#story-description').textContent = activeEvent.description;
+  renderElectionResults(activeEvent.election);
   document.querySelector('#story-place-name').textContent = activeEvent.place;
   document.querySelector('#story-place-detail').textContent = activeEvent.detail;
-  document.querySelector('#focus-place').setAttribute('aria-label', `Focus map on ${activeEvent.place}`);
+  const focusButton = document.querySelector('#focus-place');
+  focusButton.hidden = !activeSiteId;
+  if (activeSiteId) focusButton.setAttribute('aria-label', `Focus map on ${activeEvent.place}`);
 }
 
-slider.addEventListener('input', () => setYear(Number(slider.value)));
+function renderElectionResults(election) {
+  const section = document.querySelector('#election-results');
+  section.hidden = !election;
+  if (!election) return;
 
-const playButton = document.querySelector('#play-button');
-playButton.addEventListener('click', () => {
-  playing = !playing;
-  playButton.innerHTML = playing ? '<span>Ⅱ</span>' : '<span>▶</span>';
-  playButton.setAttribute('aria-label', playing ? 'Pause timeline' : 'Play timeline');
-  if (playing) {
-    if (Number(slider.value) >= 1500) slider.value = 1000;
-    playTimer = window.setInterval(() => {
-      const year = Number(slider.value) + 1;
-      slider.value = year > 1500 ? 1000 : year;
-      setYear(Number(slider.value));
-    }, 90);
-  } else {
-    window.clearInterval(playTimer);
+  document.querySelector('#election-seat-total').textContent = `${election.seats} seats`;
+  document.querySelector('#election-note').textContent = election.note
+    ?? 'Other parties and candidates are grouped; alliance totals are not shown.';
+
+  const rows = document.querySelector('#election-result-rows');
+  rows.replaceChildren();
+  const results = [...election.results];
+  const remainingSeats = election.seats - results.reduce((total, result) => total + result.seats, 0);
+  if (remainingSeats > 0) results.push({ party: 'Other parties / candidates', seats: remainingSeats, vote: '—' });
+  for (const result of results) {
+    const row = document.createElement('div');
+    row.className = 'election-result-row';
+    const party = document.createElement('span');
+    party.textContent = result.party;
+    const seats = document.createElement('b');
+    seats.textContent = result.seats;
+    const vote = document.createElement('small');
+    vote.textContent = result.vote;
+    row.append(party, seats, vote);
+    rows.append(row);
   }
-});
 
-function stopPlayback() {
-  playing = false;
-  window.clearInterval(playTimer);
-  playButton.innerHTML = '<span>▶</span>';
-  playButton.setAttribute('aria-label', 'Play timeline');
+  const source = document.querySelector('#election-source');
+  source.href = election.source ?? 'https://en.wikipedia.org/wiki/Elections_in_Tamil_Nadu';
+  source.textContent = 'Election summary source ↗';
 }
-slider.addEventListener('pointerdown', stopPlayback);
-slider.addEventListener('keydown', stopPlayback);
+
+previousEraButton.addEventListener('click', () => setEra(activeEventIndex - 1));
+nextEraButton.addEventListener('click', () => setEra(activeEventIndex + 1));
 
 document.querySelector('#focus-place').addEventListener('click', () => {
   const site = sites.find((item) => item.id === activeSiteId);
@@ -603,7 +1256,7 @@ renderer.domElement.addEventListener('click', (event) => {
     activeSiteId = hit.object.userData.siteId;
     const site = sites.find((item) => item.id === activeSiteId);
     document.querySelector('#story-place-name').textContent = site.name;
-    document.querySelector('#story-place-detail').textContent = activeEvent.place === site.name ? activeEvent.detail : 'A place in the medieval Tamil world';
+    document.querySelector('#story-place-detail').textContent = activeEvent.place === site.name ? activeEvent.detail : site.detail;
     document.querySelector('#focus-place').setAttribute('aria-label', `Focus map on ${site.name}`);
     return;
   }
